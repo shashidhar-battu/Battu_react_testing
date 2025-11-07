@@ -1,73 +1,10 @@
-# React + TypeScript + Vite
+# Battu React Testing
+This repository contains my Web Engineering testing assignment using React + Vitest.
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+---
 
-Currently, two official plugins are available:
+## Testing Strategy and What I Learned
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+For this assignment, I configured Vitest with a jsdom environment and React Testing Library to test a Vite + React + TypeScript shopping cart application. I created a dedicated setup file to register `@testing-library/jest-dom` matchers and automatically clean up the DOM between tests. For the utility functions in `src/utils/cartUtils.ts`, I wrote unit tests that cover item totals, cart subtotal, tiered discounts (5% and 10%), tax calculation, final totals with proper rounding, currency formatting, and quantity validation. I included edge and boundary values such as 0, 49.99, 50, 100, and larger amounts, and used different assertion types like `toBe`, `toEqual`, and `toBeCloseTo` to handle both exact and floating-point comparisons.
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
-
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+For the `ShoppingCart` component tests in `src/components/ShoppingCart.test.tsx`, I used `@testing-library/react` with `user-event` to simulate real user behavior instead of testing implementation details. The tests verify adding valid items, preventing invalid input, updating quantities, removing items, clearing the cart, and confirming that the displayed subtotal, discount, tax, and total follow the same business rules as the utilities. I organized tests with clear `describe` blocks and "should" style names to document expected behavior. Through this process, I learned how meaningful tests and coverage work together: not just reaching over 80% coverage (which I exceeded), but ensuring that core logic and user flows are actually protected against regressions.
